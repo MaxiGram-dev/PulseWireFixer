@@ -1,6 +1,6 @@
 # PulseWireFixer (v0.2 Beta)
 
-A lightweight, native KDE/Qt6 tool for Linux that fixes common Flatpak audio, microphone, and PipeWire/PulseAudio sandbox issues with a single click.
+A lightweight Linux tool that fixes common Flatpak audio, microphone, and PipeWire/PulseAudio sandbox issues with a single click.
 
 ## Features
 
