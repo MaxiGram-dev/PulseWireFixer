@@ -2,11 +2,23 @@
 
 A lightweight, native KDE/Qt6 tool for Linux that fixes common Flatpak audio, microphone, and PipeWire/PulseAudio sandbox issues with a single click.
 
-## What it fixes
-- **Automatic App Detection:** Scans installed Flatpak apps and detects Java/OpenAL, Wine/Proton/SDL games, Audio/Video studio tools, and Electron/WebEngine browsers.
-- **One-Click Audio Fix:** Applies the required PipeWire, PulseAudio, portal, and audio driver overrides, then closes the app so the changes take effect.
-- **Easy Reset:** Removes only the audio settings added by PulseWireFixer with one click. Your other Flatpak overrides stay untouched.
-- **System Audio Restart:** Restart `pipewire`, `pipewire-pulse`, and `wireplumber` directly from the UI.
+## Features
+
+* **Automatic App Detection:** Scans installed Flatpak apps and accurately matches Java/OpenAL, Wine/Proton/SDL games, Audio/Video studio tools, and Electron/WebEngine browsers.
+* **Quick Search:** Filter your Flatpak list by app name or ID.
+* **One-Click Audio Fix:** Applies the required PipeWire, PulseAudio, portal, and audio driver overrides without granting unnecessary full device access (`--device=all`), then closes the app so changes take effect.
+* **Safe & Easy Reset:** Removes only the audio overrides added by PulseWireFixer—leaving your other Flatpak permissions untouched.
+* **System Audio Restart:** Restart `pipewire`, `pipewire-pulse`, and `wireplumber` directly from the UI.
+
+## Download & Run
+
+### Standalone AppImage
+1. Download the latest `PulseWireFixer-v0.2-x86_64.AppImage` from the [Releases](https://github.com/maisa-devs/PulseWireFixer/releases/tag/v0.2) page.
+2. Make it executable (`chmod +x PulseWireFixer-v0.2-x86_64.AppImage` or via *Properties → Permissions*).
+3. Double-click to run (or integrate it into your application menu with [Gear Lever](https://flathub.org/kw/apps/it.mijorus.gearlever)).
+
+
 
 ## Note (v0.2 Beta)
-This is an early `v0.2` release focused on **Flatpak sandbox permissions, audio driver routing, and PipeWire/WirePlumber services**. It does not fix hardware/kernel driver bugs or muted system output devices. Found a bug or an app that isn't detected properly? Feel free to open an Issue!
+
+This is a beta release focused on **Flatpak sandbox permissions, audio driver routing, and PipeWire/WirePlumber services**. It does not fix hardware/kernel driver bugs or muted system output devices. 
