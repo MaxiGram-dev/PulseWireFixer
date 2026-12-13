@@ -1,6 +1,6 @@
 # PulseWireFixer (v0.2 Beta)
 
-A lightweight Linux tool that fixes common Flatpak audio, microphone, and PipeWire/PulseAudio sandbox issues with a single click.
+A lightweight Linux tool that fixes common Flatpak audio and PipeWire/PulseAudio sandbox issues with a single click.
 
 ![PulseWireFixer Screenshot](PulseWireFixerScreenshot.png)
 
