@@ -24,3 +24,7 @@ A lightweight Linux tool that fixes common Flatpak audio and PipeWire/PulseAudio
 ## Note (v0.2 Beta)
 
 This is a beta release focused on **Flatpak sandbox permissions, audio driver routing, and PipeWire/WirePlumber services**. It does not fix hardware/kernel driver bugs or muted system output devices. 
+
+---
+
+Built with Python and PySide6 (licensed under LGPLv3).
