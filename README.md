@@ -27,4 +27,4 @@ This is a beta release focused on **Flatpak sandbox permissions, audio driver ro
 
 ---
 
-Built with Python and PySide6 (licensed under LGPLv3).
+PulseWireFixer is licensed under the MIT License. Built with Python and PySide6 (PySide6 is licensed under LGPLv3).
