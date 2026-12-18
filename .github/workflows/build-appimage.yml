@@ -1,0 +1,70 @@
+name: Build AppImage
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller PySide6
+
+      - name: Build binary with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onedir --windowed --name PulseWireFixer main.py
+
+      - name: Assemble AppDir
+        run: |
+          mkdir -p AppDir/usr/bin
+          cp -r dist/PulseWireFixer/* AppDir/usr/bin/
+          cp icon.png AppDir/pulsewirefixer.png
+          ln -sf pulsewirefixer.png AppDir/.DirIcon
+          cp -r LICENSE licenses AppDir/
+
+          cat << 'EOF' > AppDir/AppRun
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/PulseWireFixer" "$@"
+          EOF
+          chmod +x AppDir/AppRun
+
+          cat << 'EOF' > AppDir/pulsewirefixer.desktop
+          [Desktop Entry]
+          Type=Application
+          Name=PulseWireFixer
+          Exec=PulseWireFixer
+          Icon=pulsewirefixer
+          Categories=AudioVideo;Utility;
+          EOF
+
+      - name: Build AppImage
+        run: |
+          VERSION="${{ github.ref_type == 'tag' && github.ref_name || 'v0.2' }}"
+          OUT="PulseWireFixer-${VERSION}-x86_64.AppImage"
+          curl -fL -o appimagetool "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir "$OUT"
+          echo "APPIMAGE_FILE=$OUT" >> "$GITHUB_ENV"
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.2' }}
+          files: ${{ env.APPIMAGE_FILE }}
